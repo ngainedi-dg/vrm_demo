@@ -1,0 +1,833 @@
+Vendor Relationship Management System — Demo Requirements Brief
+
+Working title: Vendor360
+Target client: Verisk
+Purpose: High-fidelity product demo
+Build window: 36 hours
+Application type: Demo-quality prototype, not production software
+
+1. Product objective
+
+Build a polished, credible Vendor Management System for Verisk.
+
+The system should include enough conventional VMS functionality to feel legitimate, but its primary differentiator is preserving the history and context of the vendor relationship—particularly during evaluation, negotiation, contracting, and ownership transitions.
+
+The product should answer:
+
+What does Verisk buy from this vendor?
+Why was this vendor selected?
+What alternatives were considered?
+What did each party originally request?
+What concessions did each side make?
+Why did Verisk accept particular commercial or contractual terms?
+What commitments were made outside the signed contract?
+What risks or unresolved issues remain?
+What should be revisited at renewal?
+
+The central product promise is:
+
+When ownership of a vendor changes, the new owner can understand the entire relationship in ten minutes without searching email, documents, and institutional memory.
+
+Favor a coherent demonstration story, realistic data, and visual polish over breadth or production-grade engineering.
+
+2. Core demonstration scenario
+
+David Chen has recently inherited ownership of Northstar Risk Data, a strategically important data provider.
+
+The previous owner, Sarah Mitchell, participated in vendor evaluation and contract negotiation but has moved to another role. David can access the signed contract, but it does not tell him:
+
+Why Northstar was selected despite being more expensive
+Why Verisk accepted a three-year commitment
+What was exchanged for the annual price-increase cap
+Which data-use restrictions were debated
+Which vendor commitments were made outside the contract
+Which issues should be reopened during renewal
+
+David uses Vendor360 to review the complete history and generate a relationship handover brief.
+
+This must be the strongest and most complete workflow in the application.
+
+3. Scope priorities
+P0: Must work well
+Portfolio dashboard
+Vendor list with search and filters
+Vendor 360 profile
+Contracting lifecycle tracker
+Relationship activity timeline
+Negotiation tracker
+Decision and commitment log
+Relationship handover brief
+Realistic, interconnected seeded data
+Polished enterprise interface
+P1: Should work but can be shallow
+Contract and document metadata
+Risks, obligations, and follow-ups
+Create/edit forms for important records
+Renewal alerts
+Dashboard charts
+Clickable citations from the handover brief
+P2: Visual treatment is sufficient
+Reports
+Notifications
+Integrations
+User administration
+Document preview/download
+Simulated AI-generation animation
+Explicitly out of scope
+
+Do not build:
+
+Purchase orders
+Invoice processing
+Three-way matching
+ERP integration
+Outlook or Teams integration
+Vendor self-service
+Electronic signature
+Production authentication or SSO
+Configurable workflow engine
+Automated security questionnaires
+Real contract extraction
+Real document storage
+Multi-currency accounting
+Production generative-AI integration
+4. Primary navigation
+
+Use left-side navigation:
+
+Dashboard
+Vendors
+Contracts
+Tasks & Risks
+Reports
+
+Use a global header containing:
+
+Vendor360 product name
+Global search
+Notifications icon
+Current user avatar and name
+
+Vendor detail tabs:
+
+Overview
+Timeline
+Negotiations
+Decisions & Commitments
+Contracts & Documents
+Risks & Obligations
+
+Assume the signed-in user is:
+
+David Chen
+VP, Data Partnerships
+
+No real authentication is required.
+
+5. Functional requirements
+5.1 Portfolio dashboard
+
+Display summary cards:
+
+Active vendors
+Annual committed spend
+Renewals in the next 90 days
+High-risk vendors
+Open negotiation items
+Overdue obligations
+
+Include these sections:
+
+Upcoming renewals
+
+Show:
+
+Vendor
+Category
+Owner
+Annual value
+Renewal date
+Days remaining
+Renewal-readiness status
+Vendors requiring attention
+
+Include vendors with:
+
+High risks
+Overdue commitments
+Unresolved negotiation items
+Missing compliance evidence
+Approaching renewals
+Spend by category
+
+Show a compact chart for:
+
+Software/SaaS
+Data providers
+Consulting
+Cloud/infrastructure
+Professional services
+Security providers
+Recent activity
+
+Show recent portfolio-wide meetings, decisions, commitments, contract events, and ownership changes.
+
+Clicking any vendor should open its Vendor 360 page.
+
+5.2 Vendor list
+
+Display:
+
+Vendor name
+Category
+Lifecycle stage
+Business owner
+Criticality
+Risk level
+Annual value
+Renewal date
+Relationship health
+
+Support:
+
+Search by vendor, service, or owner
+Filter by category, lifecycle stage, risk, criticality, and owner
+Sort by name, value, risk, and renewal date
+Click through to Vendor 360
+Minimal “Add vendor” form
+
+Seed five vendors.
+
+5.3 Vendor 360 overview
+Header
+
+Show:
+
+Vendor name
+Category
+Current lifecycle stage
+Relationship health
+Risk
+Business owner
+Procurement owner
+Renewal date and countdown
+Annual value
+Generate Relationship Brief button
+Log Activity button
+What Verisk buys
+
+Show:
+
+Products and services
+Business units supported
+Criticality
+Data or systems involved
+Relationship description
+Relationship context
+
+Show:
+
+Original business need
+Why the vendor was selected
+Alternatives considered
+Strategic importance
+Known dependencies
+Commercial summary
+
+Show:
+
+Contract dates
+Annual and total value
+Renewal model
+Payment terms
+Price-escalation rule
+Termination notice period
+Key contacts
+
+Show internal and vendor contacts:
+
+Business owner
+Procurement owner
+Legal contact
+Security contact
+Vendor account executive
+Vendor customer-success or delivery lead
+Alerts
+
+Highlight:
+
+Upcoming renewal
+Overdue commitment
+Open high-severity risk
+Negotiation issue flagged for renewal
+5.4 Contracting lifecycle
+
+Represent these stages:
+
+Need identified
+Vendor evaluation
+Commercial negotiation
+Security and privacy review
+Legal review
+Approval
+Contract executed
+Active
+Renewal or termination
+
+Each stage should have:
+
+Owner
+Start date
+Completion date
+Status
+Summary
+Optional blocking issue
+Related activities
+
+Show stages as a stepper with clear completed, current, and future states.
+
+5.5 Relationship activity timeline
+
+Support these activity types:
+
+Meeting
+Email
+Call
+Internal note
+Decision
+Negotiation update
+Proposal received
+Contract version
+Security finding
+Approval
+Vendor commitment
+Ownership change
+Renewal event
+
+Each activity contains:
+
+Date and time
+Activity type
+Title
+Summary
+Internal participants
+Vendor participants
+Source or document
+Related lifecycle stage
+Related negotiation item
+Visibility: internal or shared
+Follow-up action
+Follow-up owner and due date
+Created by
+
+Requirements:
+
+Reverse chronological display
+Icons by activity type
+Filters for type and lifecycle stage
+Search within activities
+Ability to mark important moments
+Clickable related records
+Functional Log Activity form
+
+Include an ownership-change event from Sarah Mitchell to David Chen.
+
+5.6 Negotiation tracker
+
+This is the application’s distinctive feature.
+
+Each negotiation item must capture:
+
+Topic and title
+Verisk’s initial position
+Vendor’s initial position
+Latest position
+Final outcome
+Concession made by Verisk
+Concession made by the vendor
+Business or legal rationale
+Owner
+Status
+Priority
+Opened and resolved dates
+Contract or document reference
+Related activities
+Renewal implication
+Revisit-at-renewal flag
+Internal/confidential flag
+
+Statuses:
+
+Open
+Agreed
+Deferred
+Rejected
+Withdrawn
+
+Categories:
+
+Pricing and discounts
+Price escalation
+Contract term
+Renewal
+Termination
+Minimum commitment
+SLA and service credits
+Data ownership and usage
+Data retention and deletion
+Security and privacy
+Audit rights
+Liability and indemnification
+Insurance
+Implementation support
+Product roadmap
+Staffing and rates
+
+Display:
+
+Summary counts by status
+Negotiation list or cards
+Filters by status, category, and renewal flag
+Detailed drawer or page
+Functional add/edit form
+
+The detail view must make the exchange of concessions obvious.
+
+5.7 Decisions and commitments
+Decision fields
+Date
+Title
+Decision
+Rationale
+Alternatives considered
+Participants
+Decision owner
+Supporting source
+Related negotiation
+Review-at-renewal flag
+Commitment fields
+Commitment made by Verisk or vendor
+Date
+Description
+Context
+Follow-up owner
+Due date
+Status
+Evidence or source
+Related negotiation or activity
+Renewal relevance
+
+Commitment statuses:
+
+Open
+Completed
+Overdue
+Waived
+
+Requirements:
+
+Visually distinguish decisions from commitments
+Highlight overdue commitments
+Allow records to appear in the timeline
+Clearly distinguish a non-contractual commitment from an enforceable contract obligation
+5.8 Contracts and documents
+Contract information
+Contract title and type
+Status
+Start and end date
+Renewal type
+Notice period
+Annual value
+Total value
+Business owner
+Contract owner
+Current version
+Document information
+Title
+Type
+Version
+Date
+Uploaded by
+Tags
+Related contract
+
+Document types:
+
+RFI/RFP
+Proposal
+Pricing sheet
+Security assessment
+Data-processing agreement
+Contract redline
+Final agreement
+SLA
+Meeting notes
+Renewal proposal
+
+Real file storage is unnecessary. Preview or download actions may show a placeholder dialog or toast.
+
+5.9 Risks and obligations
+
+Each record contains:
+
+Type: risk, contract obligation, or operational follow-up
+Category
+Title and description
+Severity
+Owner
+Due or review date
+Status
+Source
+Mitigation or required action
+Evidence
+Renewal relevance
+
+Statuses:
+
+Open
+Monitoring
+Mitigated
+Completed
+Accepted
+Overdue
+
+Provide:
+
+Filters
+Severity badges
+Summary counts
+Clear overdue treatment
+5.10 Relationship handover brief
+
+Place a prominent Generate Relationship Brief button on Vendor 360.
+
+The generated brief should contain:
+
+Relationship at a glance
+What Verisk buys
+Why the vendor was selected
+Current commercial arrangement
+Contracting and negotiation history
+Major concessions exchanged
+Important decisions and rationale
+Outstanding commitments
+Risks and accepted exceptions
+Renewal considerations
+Key contacts
+Recommended next actions
+
+Every material claim should cite a source record, for example:
+
+Negotiation N-104
+Decision D-017
+Activity dated March 12, 2025
+Commitment C-021
+
+Clicking a citation should open or navigate to the underlying record.
+
+The brief may be generated deterministically from seeded data. Simulate AI generation with a short loading state. Do not require an LLM or API key.
+
+Show this banner:
+
+You became the relationship owner on July 15, 2026. This brief summarizes the relationship before your ownership.
+
+6. Seed data
+
+Use fictional vendors and non-production data.
+
+Vendors
+Northstar Risk Data — insurance/catastrophe data provider
+ClearMetric Cloud — SaaS analytics platform
+ApexBridge Consulting — cloud and data consultancy
+SentinelArc Security — cybersecurity SaaS provider
+Nimbus Compute Services — cloud infrastructure provider
+
+Northstar should be deeply populated. Secondary vendors need only an overview, contract, a few activities, one negotiation, and one risk.
+
+6.1 Northstar Risk Data
+Overview
+Category: Data provider
+Products: Catastrophe exposure dataset, historical loss data, hazard API
+Business units: Claims Analytics, Underwriting Solutions, Catastrophe Modeling
+Criticality: High
+Risk: Medium-high
+Relationship health: Good with concerns
+Annual value: $1.8 million
+Term: Three years
+Start: January 1, 2025
+End: December 31, 2027
+Renewal notice: 180 days
+Current owner: David Chen
+Previous owner: Sarah Mitchell
+Procurement owner: Maya Patel
+Legal contact: Laura Bennett
+Vendor account executive: Rachel Foster
+Original need
+
+Verisk required broader geographic coverage and more current catastrophe-loss data for a new analytics offering. Existing data sources had secondary-market gaps and inconsistent update frequency.
+
+Why Northstar was selected
+
+Northstar was more expensive but offered:
+
+Stronger historical coverage
+Better documented data provenance
+More complete secondary-market coverage
+An API that reduced manual ingestion work
+Alternatives
+Meridian Data Exchange: lower cost but weaker history
+Atlas Hazard Labs: strong API but insufficient derived-data licensing rights
+Negotiation records
+
+Create at least seven:
+
+Annual price escalation
+Vendor requested 8%; Verisk requested 3%; parties agreed to 4% beginning in year three. Verisk accepted a three-year term; Northstar waived a $75,000 implementation fee. Flag for renewal.
+Derived-data rights
+Verisk may use derived aggregates commercially but may not redistribute raw records.
+Minimum annual commitment
+Reduced from $2.2M to $1.8M in exchange for narrower geographic exclusivity.
+Service availability
+99.9% API availability with credits. Termination permitted only after two consecutive quarters of breach.
+Security audit rights
+Annual evidence package plus audit rights following a material incident.
+Historical-data refresh frequency
+Monthly refresh promised by Q4 2025 but not expressly included in the contract.
+Termination assistance
+Export-support terms deferred until renewal.
+Decisions
+
+Create at least four:
+
+Selected Northstar despite higher cost because its historical coverage reduced modeling gaps.
+Accepted a three-year term to obtain price protection and waived implementation fees.
+Accepted limits on raw-data redistribution because Verisk products primarily use derived analytics.
+Accepted a temporary disaster-recovery evidence gap subject to remediation.
+Commitments
+
+Create at least four:
+
+Northstar will deliver monthly refresh capability by Q4 2025.
+Northstar will provide updated SOC 2 evidence annually.
+Verisk will provide a 12-month consumption forecast each October.
+Northstar will conduct a data-quality workshop before second-year planning.
+
+Make one commitment overdue or completed late.
+
+Risks
+
+Create at least four:
+
+Dependency on proprietary historical-loss data
+Undefined termination data-export support
+Upcoming SOC 2 evidence requirement
+Product-roadmap commitment made outside the contract
+Timeline
+
+Create 14–18 interconnected activities:
+
+Need recorded
+RFI distributed
+Vendor evaluation meetings
+Selection decision
+Initial proposal
+Pricing negotiation
+Data-rights discussion
+Security finding
+Remediation accepted
+Contract redline
+Approval
+Contract execution
+Product commitment
+Quarterly business review
+Delayed commitment follow-up
+Renewal planning
+Ownership changed from Sarah to David
+
+Cross-reference timeline events, negotiations, decisions, commitments, contracts, and risks consistently.
+
+7. Suggested data model
+
+Use these entities:
+
+User
+Vendor
+VendorContact
+InternalAssignment
+LifecycleStageRecord
+Activity
+NegotiationItem
+Decision
+Commitment
+Contract
+Document
+RiskObligation
+HandoverBrief
+
+Use stable demo identifiers:
+
+Vendor: V-1001
+Negotiation: N-104
+Decision: D-017
+Commitment: C-021
+Risk: R-022
+
+A vendor has many activities, negotiations, decisions, commitments, contracts, documents, and risks.
+
+Activities may reference any other record. The handover brief must cite source records.
+
+8. Recommended implementation
+
+For a new project, prefer:
+
+Next.js
+TypeScript
+Tailwind CSS
+shadcn/ui
+Lucide icons
+Recharts
+React Hook Form
+Zod
+Prisma with SQLite
+
+If persistence slows implementation, local TypeScript/JSON data with browser local storage is acceptable.
+
+Requirements:
+
+Deterministic seed data
+Easy reset to the original state
+No external credentials
+No production authentication
+No required third-party services
+
+Provide a README containing:
+
+Installation
+Run command
+Seed/reset command
+Demo walkthrough
+9. Design requirements
+
+The design should be:
+
+Enterprise-oriented
+Understated
+Analytical
+Information-rich without feeling cluttered
+Primarily white and light gray
+Restrained blue accent
+Green, amber, and red used only for status
+
+Avoid:
+
+Excessive gradients
+Glassmorphism
+Oversized cards
+Consumer-app styling
+Decorative AI imagery
+Lorem ipsum
+Dead buttons in the main demo flow
+
+Optimize for a 1440px desktop browser and normal laptop widths.
+
+Use a fictional Vendor360 identity. “Prepared for Verisk” may appear in a subtle banner. Do not use Verisk logos unless assets and permission are supplied.
+
+10. Demo flow
+
+The application must support this 8–10 minute demonstration:
+
+Open the dashboard.
+Show portfolio spend, high-risk vendors, and upcoming renewals.
+Open Northstar Risk Data.
+Explain what Verisk buys and why Northstar matters.
+Show that David recently inherited the relationship.
+Review the contracting lifecycle.
+Open the relationship timeline.
+Show the annual price-escalation negotiation.
+Explain the parties’ positions, final outcome, and concessions.
+Show the monthly-refresh commitment that was not included in the contract.
+Show the open termination-export risk.
+Generate the relationship brief.
+Show the brief’s summary and renewal recommendations.
+Click a citation to open its supporting source record.
+11. Acceptance criteria
+Application
+Runs locally using one documented command after setup
+Seeded data is available immediately
+Demo data can be reset
+No API keys are required
+No breaking errors appear in the primary flow
+No dead ends exist in the demo script
+Portfolio
+Dashboard metrics match seeded data
+Vendor search works
+At least three vendor filters work
+Vendor rows navigate correctly
+Vendor 360
+Northstar displays ownership, business, commercial, renewal, and risk context
+Every tab contains relevant data
+Lifecycle stages display correctly
+Timeline
+Contains at least 14 Northstar activities
+Supports type and lifecycle-stage filters
+Logging an activity updates the timeline
+Negotiations
+Contains at least seven Northstar negotiation items
+Detail view shows positions, outcome, concessions, rationale, and renewal implications
+At least one negotiation can be created or edited
+Decisions, commitments, and risks
+Records show owners, dates, statuses, and sources
+Overdue records are visually apparent
+Non-contractual commitments are distinguished from contract obligations
+Handover brief
+Contains every required section
+Uses only facts from source records
+Includes at least five clickable citations
+Acknowledges David’s recent ownership transition
+Visual quality
+Looks credible as enterprise software
+Uses consistent risk, status, and urgency treatments
+Contains no obvious placeholder screens in the main flow
+12. Build order
+Phase 1: Foundation
+Initialize project and design system
+Define schema/types
+Create complete seed data
+Build navigation and layout
+Phase 2: Core product story
+Vendor list
+Vendor 360
+Timeline
+Negotiation tracker
+Decisions and commitments
+Relationship brief
+Phase 3: Credibility layer
+Dashboard
+Contracts and documents
+Risks and obligations
+Reports
+Basic forms and notifications
+Phase 4: Demo hardening
+Verify cross-record consistency
+Remove dead buttons
+Test reset behavior
+Check laptop layouts
+Rehearse the demo
+Correct inconsistent dates, values, and statuses
+
+If time is constrained, preserve the Northstar narrative, negotiations, timeline, commitments, and handover brief. Reduce report functionality and secondary-vendor detail first.
+
+13. Instructions to Claude Code
+Begin by inspecting the repository and producing a short implementation plan.
+Treat this as a demo prototype, not a production system.
+Build in vertical slices, making the Northstar workflow usable early.
+Keep all seeded records internally consistent.
+Favor reusable UI components without creating unnecessary abstraction.
+Do not add infrastructure outside this scope.
+Do not require third-party services or API keys.
+Maintain a checklist against the acceptance criteria.
+Run linting and type checks after implementation.
+Exercise the complete demo flow before declaring the build complete.
+Create a README with setup, reset, and demonstration instructions.
+
+The measure of success is not the number of VMS features implemented. It is whether a Verisk stakeholder sees the product and believes that it can preserve valuable vendor history that is currently lost when contracting ends or relationship ownership changes.
