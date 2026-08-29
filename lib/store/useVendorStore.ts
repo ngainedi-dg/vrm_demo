@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 import type {
   Activity,
   Commitment,
@@ -15,24 +14,9 @@ import type {
   Vendor,
   VendorContact,
 } from "@/lib/types";
-import {
-  ACTIVITIES,
-  COMMITMENTS,
-  CONTRACTS,
-  DECISIONS,
-  DOCUMENTS,
-  INTERNAL_ASSIGNMENTS,
-  LIFECYCLE_STAGE_RECORDS,
-  NEGOTIATION_ITEMS,
-  RISK_OBLIGATIONS,
-  SEED_VERSION,
-  USERS,
-  VENDORS,
-  VENDOR_CONTACTS,
-} from "@/lib/seed";
 
 interface VendorStoreData {
-  seedVersion: string;
+  isHydrated: boolean;
   users: User[];
   vendors: Vendor[];
   vendorContacts: VendorContact[];
@@ -49,75 +33,115 @@ interface VendorStoreData {
 }
 
 interface VendorStoreActions {
-  addActivity: (activity: Activity) => void;
-  toggleActivityImportant: (id: string) => void;
-  addNegotiation: (item: NegotiationItem) => void;
-  updateNegotiation: (id: string, patch: Partial<NegotiationItem>) => void;
-  addVendor: (vendor: Vendor) => void;
-  addInternalAssignment: (assignment: InternalAssignment) => void;
-  saveHandoverBrief: (brief: HandoverBrief) => void;
-  resetDemoData: () => void;
+  hydrate: (data: Omit<VendorStoreData, "isHydrated">) => void;
+  addActivity: (activity: Activity) => Promise<void>;
+  toggleActivityImportant: (id: string) => Promise<void>;
+  addNegotiation: (item: NegotiationItem) => Promise<void>;
+  updateNegotiation: (id: string, patch: Partial<NegotiationItem>) => Promise<void>;
+  addVendor: (vendor: Vendor) => Promise<void>;
+  addInternalAssignment: (assignment: InternalAssignment) => Promise<void>;
+  saveHandoverBrief: (brief: HandoverBrief) => Promise<void>;
+  resetDemoData: () => Promise<void>;
 }
 
 export type VendorStore = VendorStoreData & VendorStoreActions;
 
-function seedData(): VendorStoreData {
-  return {
-    seedVersion: SEED_VERSION,
-    users: USERS,
-    vendors: VENDORS,
-    vendorContacts: VENDOR_CONTACTS,
-    internalAssignments: INTERNAL_ASSIGNMENTS,
-    lifecycleStageRecords: LIFECYCLE_STAGE_RECORDS,
-    activities: ACTIVITIES,
-    negotiationItems: NEGOTIATION_ITEMS,
-    decisions: DECISIONS,
-    commitments: COMMITMENTS,
-    contracts: CONTRACTS,
-    documents: DOCUMENTS,
-    riskObligations: RISK_OBLIGATIONS,
-    handoverBriefs: [],
-  };
+async function postJson(url: string, body: unknown) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const { error } = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(error ?? `Request to ${url} failed`);
+  }
+  return res.json();
 }
 
-export const useVendorStore = create<VendorStore>()(
-  persist(
-    (set) => ({
-      ...seedData(),
+async function patchJson(url: string, body: unknown) {
+  const res = await fetch(url, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const { error } = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(error ?? `Request to ${url} failed`);
+  }
+  return res.json();
+}
 
-      addActivity: (activity) => set((s) => ({ activities: [...s.activities, activity] })),
+const EMPTY_DATA: VendorStoreData = {
+  isHydrated: false,
+  users: [],
+  vendors: [],
+  vendorContacts: [],
+  internalAssignments: [],
+  lifecycleStageRecords: [],
+  activities: [],
+  negotiationItems: [],
+  decisions: [],
+  commitments: [],
+  contracts: [],
+  documents: [],
+  riskObligations: [],
+  handoverBriefs: [],
+};
 
-      toggleActivityImportant: (id) =>
-        set((s) => ({
-          activities: s.activities.map((a) => (a.id === id ? { ...a, isImportant: !a.isImportant } : a)),
-        })),
+export const useVendorStore = create<VendorStore>()((set, get) => ({
+  ...EMPTY_DATA,
 
-      addNegotiation: (item) => set((s) => ({ negotiationItems: [...s.negotiationItems, item] })),
+  hydrate: (data) => set({ ...data, isHydrated: true }),
 
-      updateNegotiation: (id, patch) =>
-        set((s) => ({
-          negotiationItems: s.negotiationItems.map((n) => (n.id === id ? { ...n, ...patch } : n)),
-        })),
+  addActivity: async (activity) => {
+    const { data } = await postJson("/api/activities", activity);
+    set((s) => ({ activities: [...s.activities, data] }));
+  },
 
-      addVendor: (vendor) => set((s) => ({ vendors: [...s.vendors, vendor] })),
+  toggleActivityImportant: async (id) => {
+    const current = get().activities.find((a) => a.id === id);
+    const { data } = await patchJson(`/api/activities/${id}`, {
+      isImportant: !current?.isImportant,
+    });
+    set((s) => ({
+      activities: s.activities.map((a) => (a.id === id ? data : a)),
+    }));
+  },
 
-      addInternalAssignment: (assignment) =>
-        set((s) => ({ internalAssignments: [...s.internalAssignments, assignment] })),
+  addNegotiation: async (item) => {
+    const { data } = await postJson("/api/negotiations", item);
+    set((s) => ({ negotiationItems: [...s.negotiationItems, data] }));
+  },
 
-      saveHandoverBrief: (brief) =>
-        set((s) => ({
-          handoverBriefs: [...s.handoverBriefs.filter((b) => b.vendorId !== brief.vendorId), brief],
-        })),
+  updateNegotiation: async (id, patch) => {
+    const { data } = await patchJson(`/api/negotiations/${id}`, patch);
+    set((s) => ({
+      negotiationItems: s.negotiationItems.map((n) => (n.id === id ? data : n)),
+    }));
+  },
 
-      resetDemoData: () => set(seedData()),
-    }),
-    {
-      name: "vendor360:v1",
-      onRehydrateStorage: () => (state) => {
-        if (state && state.seedVersion !== SEED_VERSION) {
-          state.resetDemoData();
-        }
-      },
-    },
-  ),
-);
+  addVendor: async (vendor) => {
+    const { data } = await postJson("/api/vendors", vendor);
+    set((s) => ({ vendors: [...s.vendors, data] }));
+  },
+
+  addInternalAssignment: async (assignment) => {
+    const { data } = await postJson("/api/internal-assignments", assignment);
+    set((s) => ({ internalAssignments: [...s.internalAssignments, data] }));
+  },
+
+  saveHandoverBrief: async (brief) => {
+    const { data } = await postJson("/api/handover-briefs", brief);
+    set((s) => ({
+      handoverBriefs: [...s.handoverBriefs.filter((b) => b.vendorId !== brief.vendorId), data],
+    }));
+  },
+
+  resetDemoData: async () => {
+    await postJson("/api/reset", {});
+    const res = await fetch("/api/bootstrap");
+    const data = await res.json();
+    set({ ...data, isHydrated: true });
+  },
+}));

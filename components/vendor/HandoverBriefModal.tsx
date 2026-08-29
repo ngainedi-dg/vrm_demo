@@ -34,7 +34,7 @@ export function HandoverBriefModal({ vendorId, open, onOpenChange }: HandoverBri
   const vendor = useVendorStore((s) => getVendor(s, vendorId));
   const existingBrief = useVendorStore((s) => getHandoverBrief(s, vendorId));
 
-  const [status, setStatus] = useState<"idle" | "generating" | "ready">("idle");
+  const [status, setStatus] = useState<"idle" | "generating" | "ready" | "error">("idle");
   const [stepIndex, setStepIndex] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -49,11 +49,15 @@ export function HandoverBriefModal({ vendorId, open, onOpenChange }: HandoverBri
     intervalRef.current = setInterval(() => {
       setStepIndex((i) => Math.min(i + 1, GENERATING_STEPS.length - 1));
     }, 420);
-    setTimeout(() => {
+    setTimeout(async () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
       const brief = generateHandoverBrief(store, vendorId);
-      saveHandoverBrief(brief);
-      setStatus("ready");
+      try {
+        await saveHandoverBrief(brief);
+        setStatus("ready");
+      } catch {
+        setStatus("error");
+      }
     }, 1800);
   }
 
@@ -90,6 +94,15 @@ export function HandoverBriefModal({ vendorId, open, onOpenChange }: HandoverBri
                 <div key={i} className="h-2.5 animate-pulse rounded bg-neutral-bg" style={{ width: `${90 - i * 15}%` }} />
               ))}
             </div>
+          </div>
+        )}
+
+        {status === "error" && (
+          <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
+            <p className="text-sm text-danger">Couldn&apos;t save the generated brief. Please try again.</p>
+            <Button onClick={runGeneration}>
+              <Sparkles className="h-4 w-4" /> Retry
+            </Button>
           </div>
         )}
 

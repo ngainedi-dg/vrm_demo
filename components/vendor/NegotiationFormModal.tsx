@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -50,6 +50,7 @@ export function NegotiationFormModal({ vendorId, open, onOpenChange, editing }: 
   const negotiationItems = useVendorStore((s) => s.negotiationItems);
   const addNegotiation = useVendorStore((s) => s.addNegotiation);
   const updateNegotiation = useVendorStore((s) => s.updateNegotiation);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const { register, handleSubmit, watch, setValue, reset } = useForm<NegotiationFormValues>({
     resolver: zodResolver(negotiationFormSchema),
@@ -79,24 +80,29 @@ export function NegotiationFormModal({ vendorId, open, onOpenChange, editing }: 
     }
   }, [open, editing, reset]);
 
-  function onSubmit(values: NegotiationFormValues) {
-    if (editing) {
-      updateNegotiation(editing.id, values as Partial<NegotiationItem>);
-    } else {
-      const item: NegotiationItem = {
-        id: nextId("N", negotiationItems.map((n) => n.id)),
-        vendorId,
-        ownerUserId: CURRENT_USER.id,
-        openedDate: DEMO_TODAY,
-        relatedActivityIds: [],
-        isConfidential: false,
-        ...values,
-        category: values.category as NegotiationItem["category"],
-        status: values.status as NegotiationItem["status"],
-      };
-      addNegotiation(item);
+  async function onSubmit(values: NegotiationFormValues) {
+    try {
+      setSubmitError(null);
+      if (editing) {
+        await updateNegotiation(editing.id, values as Partial<NegotiationItem>);
+      } else {
+        const item: NegotiationItem = {
+          id: nextId("N", negotiationItems.map((n) => n.id)),
+          vendorId,
+          ownerUserId: CURRENT_USER.id,
+          openedDate: DEMO_TODAY,
+          relatedActivityIds: [],
+          isConfidential: false,
+          ...values,
+          category: values.category as NegotiationItem["category"],
+          status: values.status as NegotiationItem["status"],
+        };
+        await addNegotiation(item);
+      }
+      onOpenChange(false);
+    } catch {
+      setSubmitError("Couldn't save this negotiation. Please try again.");
     }
-    onOpenChange(false);
   }
 
   return (
@@ -194,6 +200,8 @@ export function NegotiationFormModal({ vendorId, open, onOpenChange, editing }: 
             <input type="checkbox" {...register("revisitAtRenewal")} className="h-4 w-4 rounded border-border" />
             Flag for revisit at renewal
           </label>
+
+          {submitError && <p className="text-xs text-danger">{submitError}</p>}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

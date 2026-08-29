@@ -13,6 +13,7 @@ const PREFIX_RANGES: Record<string, number> = {
   DOC: 3000,
   LS: 1,
   HB: 1000,
+  IA: 50,
 };
 
 export function nextId(prefix: keyof typeof PREFIX_RANGES, existingIds: string[]): string {

@@ -10,7 +10,3 @@ export { COMMITMENTS, commitmentsForVendor } from "./commitments";
 export { CONTRACTS, contractById, contractsForVendor } from "./contracts";
 export { DOCUMENTS, documentsForVendor } from "./documents";
 export { RISK_OBLIGATIONS, risksForVendor } from "./riskObligations";
-
-// Bump this whenever the shape or content of seed data changes so persisted
-// localStorage state is discarded and re-seeded instead of going stale.
-export const SEED_VERSION = "2026-08-25.1";

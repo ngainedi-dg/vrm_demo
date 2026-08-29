@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -35,15 +36,17 @@ const DEFAULTS: VendorFormValues = {
 export function AddVendorFormModal({ open, onOpenChange }: AddVendorFormModalProps) {
   const vendors = useVendorStore((s) => s.vendors);
   const users = useVendorStore((s) => s.users);
+  const internalAssignments = useVendorStore((s) => s.internalAssignments);
   const addVendor = useVendorStore((s) => s.addVendor);
   const addInternalAssignment = useVendorStore((s) => s.addInternalAssignment);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const { register, handleSubmit, watch, setValue, reset } = useForm<VendorFormValues>({
     resolver: zodResolver(vendorFormSchema),
     defaultValues: DEFAULTS,
   });
 
-  function onSubmit(values: VendorFormValues) {
+  async function onSubmit(values: VendorFormValues) {
     const id = nextId("V", vendors.map((v) => v.id));
     const vendor: Vendor = {
       id,
@@ -71,17 +74,22 @@ export function AddVendorFormModal({ open, onOpenChange }: AddVendorFormModalPro
       createdAt: DEMO_TODAY,
       updatedAt: DEMO_TODAY,
     };
-    addVendor(vendor);
-    addInternalAssignment({
-      id: nextId("IA", []),
-      vendorId: id,
-      userId: values.businessOwnerUserId,
-      role: "Business owner",
-      startDate: DEMO_TODAY,
-      isCurrent: true,
-    });
-    reset(DEFAULTS);
-    onOpenChange(false);
+    try {
+      setSubmitError(null);
+      await addVendor(vendor);
+      await addInternalAssignment({
+        id: nextId("IA", internalAssignments.map((a) => a.id)),
+        vendorId: id,
+        userId: values.businessOwnerUserId,
+        role: "Business owner",
+        startDate: DEMO_TODAY,
+        isCurrent: true,
+      });
+      reset(DEFAULTS);
+      onOpenChange(false);
+    } catch {
+      setSubmitError("Couldn't save this vendor. Please try again.");
+    }
   }
 
   return (
@@ -151,6 +159,8 @@ export function AddVendorFormModal({ open, onOpenChange }: AddVendorFormModalPro
               </SelectContent>
             </Select>
           </div>
+          {submitError && <p className="text-xs text-danger">{submitError}</p>}
+
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel

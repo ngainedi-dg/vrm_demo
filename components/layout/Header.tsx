@@ -28,8 +28,9 @@ export function Header() {
   const [query, setQuery] = useState("");
 
   function handleReset() {
-    resetDemoData();
-    router.push("/dashboard");
+    resetDemoData()
+      .then(() => router.push("/dashboard"))
+      .catch((err) => console.error(err));
   }
 
   function handleSearch(e: React.FormEvent) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Phone, Users, Mail, StickyNote } from "lucide-react";
@@ -36,6 +37,7 @@ interface LogActivityModalProps {
 export function LogActivityModal({ vendorId, open, onOpenChange }: LogActivityModalProps) {
   const activities = useVendorStore((s) => s.activities);
   const addActivity = useVendorStore((s) => s.addActivity);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -51,7 +53,7 @@ export function LogActivityModal({ vendorId, open, onOpenChange }: LogActivityMo
 
   const selectedType = watch("type");
 
-  function onSubmit(values: ActivityFormValues) {
+  async function onSubmit(values: ActivityFormValues) {
     const activity: Activity = {
       id: nextId("A", activities.map((a) => a.id)),
       vendorId,
@@ -64,9 +66,14 @@ export function LogActivityModal({ vendorId, open, onOpenChange }: LogActivityMo
       visibility: "Internal",
       createdByUserId: CURRENT_USER.id,
     };
-    addActivity(activity);
-    reset();
-    onOpenChange(false);
+    try {
+      setSubmitError(null);
+      await addActivity(activity);
+      reset();
+      onOpenChange(false);
+    } catch {
+      setSubmitError("Couldn't save this activity. Please try again.");
+    }
   }
 
   return (
@@ -140,6 +147,8 @@ export function LogActivityModal({ vendorId, open, onOpenChange }: LogActivityMo
               {...register("occurredAt")}
             />
           </div>
+
+          {submitError && <p className="text-xs text-danger">{submitError}</p>}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

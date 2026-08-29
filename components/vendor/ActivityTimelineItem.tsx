@@ -47,7 +47,9 @@ export function ActivityTimelineItem({
           </div>
           <button
             type="button"
-            onClick={() => toggleImportant(activity.id)}
+            onClick={() => {
+              toggleImportant(activity.id).catch((err) => console.error(err));
+            }}
             title="Mark as important"
             className="shrink-0"
           >
